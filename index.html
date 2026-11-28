@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boosting Top Up</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:linear-gradient(135deg,#5b21b6,#2563eb);color:#fff;padding:34px 20px;text-align:center}
+header h1{font-size:30px;margin-bottom:8px}
+header p{opacity:.95}
+.container{max-width:900px;margin:auto;padding:22px}
+.card{background:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 25px #00000012}
+h2{margin-bottom:14px}
+.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.package{border:1px solid #e5e7eb;border-radius:14px;padding:16px}
+.package h3{margin-bottom:8px}
+.price{font-size:22px;font-weight:bold;color:#2563eb;margin:10px 0}
+button{border:0;border-radius:10px;padding:12px 18px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px}
+.note{background:#eef2ff;border-left:4px solid #4f46e5;padding:12px;border-radius:8px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 Boosting Top Up</h1>
+  <p>সহজে আপনার প্রমোশন সার্ভিস অর্ডার করুন</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>🔥 Boosting Packages</h2>
+    <div class="packages">
+      <div class="package">
+        <h3>Starter</h3>
+        <p>ছোট বাজেটের প্রমোশন</p>
+        <div class="price">৳100</div>
+        <button onclick="selectPackage('Starter - ৳100')">Order Now</button>
+      </div>
+
+      <div class="package">
+        <h3>Standard</h3>
+        <p>মাঝারি বাজেটের প্রমোশন</p>
+        <div class="price">৳250</div>
+        <button onclick="selectPackage('Standard - ৳250')">Order Now</button>
+      </div>
+
+      <div class="package">
+        <h3>Premium</h3>
+        <p>বড় বাজেটের প্রমোশন</p>
+        <div class="price">৳500</div>
+        <button onclick="selectPackage('Premium - ৳500')">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="order">
+    <h2>🛒 Order Form</h2>
+
+    <label>আপনার নাম</label>
+    <input id="name" type="text" placeholder="নাম লিখুন">
+
+    <label>Boosting Service</label>
+    <select id="service">
+      <option>Facebook Promotion</option>
+      <option>Instagram Promotion</option>
+      <option>Page Promotion</option>
+    </select>
+
+    <label>Package</label>
+    <input id="package" type="text" placeholder="উপরের Order Now চাপুন">
+
+    <label>আপনার পোস্ট/পেজের লিংক</label>
+    <input id="link" type="url" placeholder="https://...">
+
+    <label>মোবাইল নম্বর</label>
+    <input id="phone" type="tel" placeholder="01XXXXXXXXX">
+
+    <button style="margin-top:16px;width:100%" onclick="submitOrder()">অর্ডার সাবমিট করুন</button>
+
+    <div class="note">
+      এটি একটি ডেমো অর্ডার ফর্ম। বাস্তবে পেমেন্ট ও অর্ডার সংরক্ষণের জন্য নিরাপদ backend/database যুক্ত করতে হবে।
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 Boosting Top Up — Demo Website</footer>
+
+<script>
+function selectPackage(pkg){
+  document.getElementById("package").value=pkg;
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function submitOrder(){
+  const name=document.getElementById("name").value.trim();
+  const pkg=document.getElementById("package").value.trim();
+  const link=document.getElementById("link").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+
+  if(!name || !pkg || !link || !phone){
+    alert("সব তথ্য পূরণ করুন।");
+    return;
+  }
+
+  alert("ডেমো অর্ডার গ্রহণ করা হয়েছে। বাস্তব অর্ডার সিস্টেমের জন্য backend/database প্রয়োজন।");
+}
+</script>
+
+</body>
+</html>
