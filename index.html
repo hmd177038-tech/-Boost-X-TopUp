@@ -3,114 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boosting Top Up</title>
+<title>Darazon - TikTok Coin & Boost</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
-header{background:linear-gradient(135deg,#5b21b6,#2563eb);color:#fff;padding:34px 20px;text-align:center}
-header h1{font-size:30px;margin-bottom:8px}
-header p{opacity:.95}
-.container{max-width:900px;margin:auto;padding:22px}
-.card{background:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 25px #00000012}
-h2{margin-bottom:14px}
-.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.package{border:1px solid #e5e7eb;border-radius:14px;padding:16px}
-.package h3{margin-bottom:8px}
-.price{font-size:22px;font-weight:bold;color:#2563eb;margin:10px 0}
-button{border:0;border-radius:10px;padding:12px 18px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
-button:hover{background:#1d4ed8}
-label{display:block;margin:12px 0 6px;font-weight:bold}
-input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px}
-.note{background:#eef2ff;border-left:4px solid #4f46e5;padding:12px;border-radius:8px;margin-top:12px}
-footer{text-align:center;padding:25px;color:#64748b}
+*{font-family:'Hind Siliguri',sans-serif}.page{display:none}.page.active{display:block}.nav-btn.active{color:#dc2626}.nav-btn.active span{color:#dc2626}.no-scrollbar::-webkit-scrollbar{display:none}
 </style>
 </head>
-<body>
+<body class="bg-[#fff5f5] pb-24 max-w-[480px] mx-auto min-h-screen shadow-xl">
 
-<header>
-  <h1>🚀 Boosting Top Up</h1>
-  <p>সহজে আপনার প্রমোশন সার্ভিস অর্ডার করুন</p>
-</header>
-
-<div class="container">
-  <div class="card">
-    <h2>🔥 Boosting Packages</h2>
-    <div class="packages">
-      <div class="package">
-        <h3>Starter</h3>
-        <p>ছোট বাজেটের প্রমোশন</p>
-        <div class="price">৳100</div>
-        <button onclick="selectPackage('Starter - ৳100')">Order Now</button>
-      </div>
-
-      <div class="package">
-        <h3>Standard</h3>
-        <p>মাঝারি বাজেটের প্রমোশন</p>
-        <div class="price">৳250</div>
-        <button onclick="selectPackage('Standard - ৳250')">Order Now</button>
-      </div>
-
-      <div class="package">
-        <h3>Premium</h3>
-        <p>বড় বাজেটের প্রমোশন</p>
-        <div class="price">৳500</div>
-        <button onclick="selectPackage('Premium - ৳500')">Order Now</button>
-      </div>
-    </div>
+<div class="bg-red-600 text-white px-4 pt-4 pb-3 sticky top-0 z-50 rounded-b-[20px]">
+  <div class="flex justify-between items-center">
+    <div class="flex items-center gap-2"><div class="w-9 h-9 bg-white rounded-full flex items-center justify-center text-xl">🛒</div>
+      <div><h1 class="font-bold text-[22px] leading-none">Darazon</h1><p class="text-[11px] opacity-90">TikTok Coins & Boost Service</p></div></div>
+    <div class="flex items-center gap-3"><div class="bg-white text-black rounded-full px-3 py-1 text-sm font-bold">৳ <span id="balance">0.10</span></div><div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">🔔</div></div>
   </div>
-
-  <div class="card" id="order">
-    <h2>🛒 Order Form</h2>
-
-    <label>আপনার নাম</label>
-    <input id="name" type="text" placeholder="নাম লিখুন">
-
-    <label>Boosting Service</label>
-    <select id="service">
-      <option>Facebook Promotion</option>
-      <option>Instagram Promotion</option>
-      <option>Page Promotion</option>
-    </select>
-
-    <label>Package</label>
-    <input id="package" type="text" placeholder="উপরের Order Now চাপুন">
-
-    <label>আপনার পোস্ট/পেজের লিংক</label>
-    <input id="link" type="url" placeholder="https://...">
-
-    <label>মোবাইল নম্বর</label>
-    <input id="phone" type="tel" placeholder="01XXXXXXXXX">
-
-    <button style="margin-top:16px;width:100%" onclick="submitOrder()">অর্ডার সাবমিট করুন</button>
-
-    <div class="note">
-      এটি একটি ডেমো অর্ডার ফর্ম। বাস্তবে পেমেন্ট ও অর্ডার সংরক্ষণের জন্য নিরাপদ backend/database যুক্ত করতে হবে।
-    </div>
+  <div class="flex gap-2 mt-3"><input id="searchInput" placeholder="সার্ভিস খুঁজুন (যেমন: TikTok)" class="flex-1 bg-white rounded-full px-4 py-2 text-black text-sm outline-none" oninput="filterService()"><button onclick="showPage('services')" class="bg-white text-red-600 px-4 rounded-full text-sm font-bold">সার্চ</button></div>
+  <div class="flex gap-2 mt-3 overflow-x-auto no-scrollbar">
+    <button onclick="showPage('home')" class="bg-white text-red-600 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">সব</button>
+    <button onclick="filterCat('TikTok')" class="bg-white/20 px-3 py-1 rounded-full text-xs whitespace-nowrap">TikTok</button>
+    <button onclick="filterCat('Facebook')" class="bg-white/20 px-3 py-1 rounded-full text-xs whitespace-nowrap">Facebook</button>
+    <button onclick="filterCat('Boost')" class="bg-white/20 px-3 py-1 rounded-full text-xs whitespace-nowrap">Boost</button>
+    <button onclick="filterCat('Coin')" class="bg-white/20 px-3 py-1 rounded-full text-xs whitespace-nowrap">Coin</button>
   </div>
 </div>
 
-<footer>© 2026 Boosting Top Up — Demo Website</footer>
+<div id="home" class="page active px-3 pt-3">
+  <div class="bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-2xl p-4 flex justify-between items-center">
+    <div><h2 class="font-bold text-lg leading-tight">কয়েন আর সোশ্যাল সার্ভিস,<br>সবচেয়ে ভালো রেটে</h2><p class="text-xs mt-1 opacity-90">• ফাস্ট ডেলিভারি • নিরাপদ পেমেন্ট</p><button onclick="showPage('services')" class="bg-white text-red-600 px-4 py-1.5 rounded-full text-sm font-bold mt-3">সার্ভিস দেখুন</button></div><div class="text-5xl">🪙</div>
+  </div>
+  <div class="grid grid-cols-4 gap-2 mt-3 text-center text-[11px] font-bold">
+    <div onclick="showPage('services')" class="bg-white rounded-xl p-2 shadow"><div class="text-2xl">🎫</div>সার্ভিস</div>
+    <div onclick="showPage('addmoney')" class="bg-white rounded-xl p-2 shadow"><div class="text-2xl">💰</div>টাকা যোগ</div>
+    <div onclick="showPage('orders')" class="bg-white rounded-xl p-2 shadow"><div class="text-2xl">📦</div>আমার অর্ডার</div>
+    <div onclick="showPage('refund')" class="bg-white rounded-xl p-2 shadow"><div class="text-2xl">↩️</div>রিফান্ড</div>
+  </div>
+  <div class="flex justify-between items-center mt-4 px-1"><h3 class="font-bold">সার্ভিস</h3><button onclick="showPage('services')" class="text-red-600 text-xs font-bold">সব দেখুন →</button></div>
+  <div id="serviceList" class="space-y-3 mt-2"></div>
+  <div class="bg-white rounded-2xl p-4 mt-4 shadow"><h3 class="font-bold">কেন Darazon?</h3><div class="grid grid-cols-3 gap-2 text-center text-[11px] mt-3"><div>⚡<br>ফাস্ট ডেলিভারি</div><div>🛡️<br>নিরাপদ পেমেন্ট</div><div>🏆<br>সেরা প্রাইস</div></div></div>
+</div>
+
+<div id="services" class="page px-3 pt-3"><h2 class="font-bold text-lg">সকল সার্ভিস</h2><div id="allServices" class="space-y-3 mt-3"></div></div>
+
+<div id="detail" class="page px-3 pt-3">
+  <button onclick="showPage('home')" class="text-sm">← ফিরে যান</button><div id="detailBox"></div>
+  <div class="bg-white rounded-2xl p-4 mt-3 shadow">
+    <h3 class="font-bold mb-2">প্যাকেজ নির্বাচন করুন</h3><div id="packageList" class="space-y-2"></div>
+    <input id="tiktokId" placeholder="TikTok ID লিখুন (যেমন: @username)" class="w-full border rounded-xl px-3 py-2.5 mt-3 text-sm">
+    <input id="qtyInput" type="number" value="1" min="1" class="w-full border rounded-xl px-3 py-2.5 mt-2 text-sm" placeholder="পরিমাণ">
+    <div class="flex justify-between mt-3 text-sm"><span>মোট:</span><b id="totalPrice">৳ 0</b></div>
+    <button onclick="placeOrder()" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold mt-2">এখন অর্ডার করুন</button>
+    <p class="text-[11px] text-center text-gray-500 mt-2">ডেমো অর্ডার সিস্টেম। আসল পেমেন্টের জন্য অনুমোদিত gateway ও backend প্রয়োজন।</p>
+  </div>
+</div>
+
+<div id="orders" class="page px-3 pt-3"><h2 class="font-bold text-lg">আমার অর্ডার</h2><div id="orderList" class="space-y-3 mt-3"></div></div>
+
+<div id="addmoney" class="page px-3 pt-3">
+  <h2 class="font-bold text-lg">টাকা যোগ করুন</h2>
+  <div class="bg-white rounded-2xl p-4 mt-3 shadow text-center"><p class="text-sm text-gray-500">বর্তমান ব্যালেন্স</p><h1 class="text-3xl font-bold">৳ <span id="balance2">0.10</span></h1>
+    <div class="grid grid-cols-3 gap-2 mt-4"><button onclick="setAmount(100)" class="border rounded-xl py-2 font-bold">৳100</button><button onclick="setAmount(200)" class="border rounded-xl py-2 font-bold">৳200</button><button onclick="setAmount(500)" class="border rounded-xl py-2 font-bold">৳500</button><button onclick="setAmount(1000)" class="border rounded-xl py-2 font-bold">৳1000</button><button onclick="setAmount(2000)" class="border rounded-xl py-2 font-bold">৳2000</button><button onclick="setAmount(5000)" class="border rounded-xl py-2 font-bold">৳5000</button></div>
+    <input id="addAmount" type="number" placeholder="টাকার পরিমাণ লিখুন" class="w-full border rounded-xl px-3 py-2.5 mt-3">
+    <select id="paymentMethod" class="w-full border rounded-xl px-3 py-2.5 mt-2"><option>বিকাশ</option><option>নগদ</option><option>রকেট</option></select>
+    <input id="trxId" placeholder="TrxID লিখুন" class="w-full border rounded-xl px-3 py-2.5 mt-2">
+    <button onclick="addMoney()" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold mt-3">টাকা যোগ করুন</button>
+    <p class="text-xs text-gray-500 mt-2">ডেমো: পেমেন্ট তথ্য জমা দেওয়ার পর অ্যাডমিন অনুমোদন করলে ব্যালেন্স যোগ হবে।</p>
+  </div>
+  <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mt-3 text-xs"><b>পেমেন্ট নম্বর:</b> 01XXXXXXXXX<br>আসল নম্বর দেওয়ার আগে নিজের merchant/payment setup ব্যবহার করো।</div>
+</div>
+
+<div id="refund" class="page px-3 pt-3"><h2 class="font-bold text-lg">রিফান্ড অনুরোধ</h2><div class="bg-white rounded-2xl p-4 mt-3 shadow"><input id="refundOrder" placeholder="অর্ডার আইডি" class="w-full border rounded-xl px-3 py-2.5"><textarea id="refundReason" placeholder="সমস্যাটা লিখুন" class="w-full border rounded-xl px-3 py-2.5 mt-2"></textarea><button onclick="requestRefund()" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold mt-2">রিফান্ড অনুরোধ পাঠান</button></div></div>
+
+<div id="profile" class="page px-3 pt-3"><div class="bg-white rounded-2xl p-4 shadow text-center"><div class="w-16 h-16 bg-red-100 rounded-full mx-auto flex items-center justify-center text-3xl">👤</div><h2 class="font-bold mt-2">Darazon User</h2><p class="text-sm text-gray-500">Demo Account</p><div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-gray-50 rounded-xl p-2"><b id="statOrders">0</b><br><span class="text-xs">মোট অর্ডার</span></div><div class="bg-gray-50 rounded-xl p-2"><b id="statSpent">৳0</b><br><span class="text-xs">মোট খরচ</span></div><div class="bg-gray-50 rounded-xl p-2"><b>৳<span id="balance3">0.10</span></b><br><span class="text-xs">ব্যালেন্স</span></div></div></div></div>
+
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t flex justify-around py-2 text-[11px] z-50">
+<button onclick="showPage('home')" class="nav-btn active flex flex-col items-center"><span class="text-xl">🏠</span>হোম</button>
+<button onclick="showPage('services')" class="nav-btn flex flex-col items-center"><span class="text-xl">🎫</span>সার্ভিস</button>
+<button onclick="showPage('orders')" class="nav-btn flex flex-col items-center"><span class="text-xl">📦</span>অর্ডার</button>
+<button onclick="showPage('refund')" class="nav-btn flex flex-col items-center"><span class="text-xl">↩️</span>রিফান্ড</button>
+<button onclick="showPage('profile')" class="nav-btn flex flex-col items-center"><span class="text-xl">👤</span>প্রোফাইল</button>
+</div>
 
 <script>
-function selectPackage(pkg){
-  document.getElementById("package").value=pkg;
-  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+let balance=0.10;
+let services=[
+{id:1,cat:'TikTok',title:'TikTok Coin প্যাকেজ',desc:'TikTok Recharge',price:85,img:'🪙',tag:'হট'},
+{id:2,cat:'Facebook',title:'Facebook Promote (30s)',desc:'FB Promote',price:199,img:'📱',tag:'বেস্ট সেলার'},
+{id:3,cat:'TikTok',title:'TikTok Video Boost',desc:'TikTok Boost',price:149,img:'🚀',tag:'নতুন'},
+{id:4,cat:'Facebook',title:'Facebook Post Boost',desc:'FB Boost',price:299,img:'👍',tag:'হট'},
+{id:5,cat:'TikTok',title:'TikTok Followers',desc:'TikTok Followers',price:99,img:'👥',tag:''},
+{id:6,cat:'Facebook',title:'Facebook Page Likes',desc:'FB Likes',price:129,img:'❤️',tag:''}
+];
+let packages=[{name:'70 Coins',price:85,old:95},{name:'140 Coins',price:165,old:180},{name:'350 Coins',price:399,old:450},{name:'700 Coins',price:779,old:850},{name:'1400 Coins',price:1549,old:1700},{name:'3500 Coins',price:3799,old:4200}];
+let selectedPkg=packages[0],orders=[];
+
+function renderServices(){
+ const html=services.map(s=>`<div class="bg-white rounded-2xl p-3 shadow flex gap-3 items-center"><div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl">${s.img}</div><div class="flex-1"><div class="flex gap-1 items-center"><h4 class="font-bold text-sm">${s.title}</h4>${s.tag?`<span class="bg-red-100 text-red-600 text-[10px] px-2 py-0.5 rounded-full font-bold">${s.tag}</span>`:''}</div><p class="text-xs text-gray-500">${s.desc}</p><p class="text-red-600 font-bold text-sm mt-1">৳${s.price} থেকে</p></div><button onclick="openDetail(${s.id})" class="bg-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold">Order Now</button></div>`).join('');
+ document.getElementById('serviceList').innerHTML=html;document.getElementById('allServices').innerHTML=html;
 }
-
-function submitOrder(){
-  const name=document.getElementById("name").value.trim();
-  const pkg=document.getElementById("package").value.trim();
-  const link=document.getElementById("link").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-
-  if(!name || !pkg || !link || !phone){
-    alert("সব তথ্য পূরণ করুন।");
-    return;
-  }
-
-  alert("ডেমো অর্ডার গ্রহণ করা হয়েছে। বাস্তব অর্ডার সিস্টেমের জন্য backend/database প্রয়োজন।");
+function renderOrders(){
+ document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="bg-white rounded-2xl p-3 shadow"><div class="flex justify-between"><b class="text-sm">${o.title}</b><span class="bg-yellow-100 text-yellow-700 text-[11px] px-2 py-0.5 rounded-full font-bold">${o.status}</span></div><p class="text-xs text-gray-500 mt-1">Order ID: ${o.id}</p><div class="flex justify-between mt-2"><span class="font-bold">৳${o.price}</span><span class="text-xs">${o.date}</span></div></div>`).join(''):'<div class="bg-white rounded-2xl p-4 shadow text-sm text-gray-500">এখনো কোনো অর্ডার নেই।</div>';
+ document.getElementById('statOrders').textContent=orders.length;
+ document.getElementById('statSpent').textContent='৳'+orders.reduce((a,b)=>a+b.price,0);
 }
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));window.scrollTo(0,0);}
+function filterCat(c){showPage('services');document.getElementById('allServices').innerHTML=services.filter(s=>s.cat===c||c==='Boost'||c==='Coin').map(s=>`<div class="bg-white rounded-2xl p-3 shadow flex gap-3 items-center"><div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl">${s.img}</div><div class="flex-1"><h4 class="font-bold text-sm">${s.title}</h4><p class="text-xs text-gray-500">${s.desc}</p><p class="text-red-600 font-bold text-sm">৳${s.price} থেকে</p></div><button onclick="openDetail(${s.id})" class="bg-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold">Order Now</button></div>`).join('');}
+function filterService(){let q=document.getElementById('searchInput').value.toLowerCase();document.getElementById('allServices').innerHTML=services.filter(s=>(s.title+' '+s.desc).toLowerCase().includes(q)).map(s=>`<div class="bg-white rounded-2xl p-3 shadow flex gap-3 items-center"><div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl">${s.img}</div><div class="flex-1"><h4 class="font-bold text-sm">${s.title}</h4><p class="text-xs text-gray-500">${s.desc}</p><p class="text-red-600 font-bold text-sm">৳${s.price} থেকে</p></div><button onclick="openDetail(${s.id})" class="bg-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold">Order Now</button></div>`).join('');}
+function openDetail(id){showPage('detail');let s=services.find(x=>x.id==id);document.getElementById('detailBox').innerHTML=`<div class="bg-white rounded-2xl p-4 shadow"><div class="text-4xl">${s.img}</div><h2 class="font-bold text-lg mt-2">${s.title}</h2><p class="text-sm text-gray-500">${s.desc} • ফাস্ট ডেলিভারি</p></div>`;document.getElementById('packageList').innerHTML=packages.map((p,i)=>`<label class="flex justify-between border ${i==0?'border-red-500 bg-red-50':'border-gray-200'} rounded-xl p-3 cursor-pointer"><span><input type="radio" name="pkg" ${i==0?'checked':''} onchange="selectPkg(${i})"> <b class="text-sm">${p.name}</b></span><span><s class="text-xs text-gray-400">৳${p.old}</s> <b class="text-red-600">৳${p.price}</b></span></label>`).join('');selectedPkg=packages[0];updateTotal();}
+function selectPkg(i){selectedPkg=packages[i];updateTotal();}
+function updateTotal(){let q=Math.max(1,Number(document.getElementById('qtyInput')?.value||1));document.getElementById('totalPrice').textContent='৳ '+(selectedPkg.price*q);}
+function placeOrder(){let id=document.getElementById('tiktokId').value.trim(),q=Math.max(1,Number(document.getElementById('qtyInput').value||1)),total=selectedPkg.price*q;if(!id){alert('TikTok ID লিখুন।');return}if(balance<total){alert('ব্যালেন্স পর্যাপ্ত নয়। আগে টাকা যোগ করুন।');showPage('addmoney');return}balance-=total;syncBalance();let oid='DARA-'+Math.floor(10000+Math.random()*90000);orders.unshift({id:oid,title:selectedPkg.name,price:total,status:'পেন্ডিং',date:new Date().toLocaleDateString('bn-BD')});renderOrders();alert('অর্ডার নেওয়া হয়েছে!\\nOrder ID: '+oid);showPage('orders');}
+function setAmount(v){document.getElementById('addAmount').value=v;}
+function addMoney(){let amount=Number(document.getElementById('addAmount').value||0),trx=document.getElementById('trxId').value.trim();if(amount<=0||!trx){alert('টাকার পরিমাণ ও TrxID দিন।');return}alert('পেমেন্ট রিকোয়েস্ট ডেমো হিসেবে জমা হয়েছে। অ্যাডমিন অনুমোদনের পর ব্যালেন্স যোগ হবে।');}
+function requestRefund(){let id=document.getElementById('refundOrder').value.trim();if(!id){alert('অর্ডার আইডি দিন।');return}alert('রিফান্ড অনুরোধ পাঠানো হয়েছে।');}
+function syncBalance(){document.getElementById('balance').textContent=balance.toFixed(2);document.getElementById('balance2').textContent=balance.toFixed(2);document.getElementById('balance3').textContent=balance.toFixed(2);}
+document.getElementById('qtyInput').addEventListener('input',updateTotal);renderServices();renderOrders();syncBalance();
 </script>
-
 </body>
 </html>
